@@ -1,18 +1,29 @@
-"""贷款风控评分管理系统 - 启动脚本
+"""RiskGuard 启动入口 — Flask 应用工厂模式
 
-使用方法：
-1. 首次运行：python seed_data.py     → 初始化数据库和假数据
-2. 启动服务：python run.py            → 启动后端 API 服务
-3. 访问地址：http://localhost:5000
+用法:
+    python run.py                        # 开发环境，端口 5000
+    FLASK_ENV=production python run.py   # 生产环境
+
+首次使用:
+    python scripts/seed_data.py          # 初始化数据库和假数据
 """
+import os
 from app import create_app
 
+env = os.environ.get("FLASK_ENV", "development")
+app = create_app(env)
+
 if __name__ == "__main__":
-    app = create_app()
+    host = os.environ.get("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", 5000))
+    debug = os.environ.get("FLASK_DEBUG", "true").lower() == "true"
+
     print("=" * 50)
-    print("  贷款风控评分管理系统 - 后端服务")
+    print("  RiskGuard v2.1 — 贷款风控评分管理系统")
     print("=" * 50)
-    print("  API 地址: http://localhost:5000")
-    print("  健康检查: http://localhost:5000/api/auth/me")
+    print(f"  Environment: {env}")
+    print(f"  API:  http://localhost:{port}")
+    print(f"  Docs: http://localhost:{port}/api/health")
     print("=" * 50)
-    app.run(host="0.0.0.0", port=5000, debug=True)
+
+    app.run(host=host, port=port, debug=debug)

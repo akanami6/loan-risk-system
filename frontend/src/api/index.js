@@ -57,12 +57,25 @@ export const deleteCustomer = (id) =>
 export const generateAiAnalysis = (id) =>
   API.post(`/customers/${id}/ai-analysis`);
 
-// ==================== 数据统计 ====================
+// 超时时间加长（AI 调用可能需要 10-30 秒）
+export const generateAiAnalysisLong = (id) =>
+  API.post(`/customers/${id}/ai-analysis`, {}, { timeout: 60000 });
+
+// ==================== 数据统计（FinTech 增强版） ====================
 export const getOverview = () =>
   API.get("/statistics/overview");
 
 export const getCharts = () =>
   API.get("/statistics/charts");
+
+export const getHeatmap = () =>
+  API.get("/statistics/heatmap");
+
+export const getHighRisk = (limit = 10) =>
+  API.get("/statistics/high-risk", { params: { limit } });
+
+export const getPortfolio = () =>
+  API.get("/statistics/portfolio");
 
 export const exportData = () =>
   API.get("/statistics/export");

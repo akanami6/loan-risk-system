@@ -81,3 +81,85 @@ body {
 .dark-table tr:hover td {
   @apply bg-gray-800/50;
 }
+
+/* ===== Bloomberg Terminal 风格数据密度增强 ===== */
+
+/* 紧凑表格（高数据密度） */
+.table-dense th {
+  @apply text-left text-xs font-medium text-gray-500 uppercase tracking-tight px-3 py-2;
+}
+.table-dense td {
+  @apply px-3 py-2 text-xs text-gray-300 border-t border-gray-800/50;
+}
+.table-dense tr:hover td {
+  @apply bg-gray-800/30;
+}
+
+/* 数字等宽字体 */
+.font-mono-tabular {
+  font-family: "SF Mono", "Cascadia Code", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 迷你进度条（表格内嵌） */
+.mini-bar {
+  height: 4px;
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+/* 闪烁光点（实时数据指示器） */
+.pulse-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse-blink 2s ease-in-out infinite;
+}
+.pulse-dot.green { background: #10b981; }
+.pulse-dot.yellow { background: #eab308; }
+.pulse-dot.red { background: #ef4444; }
+
+@keyframes pulse-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* 数据卡片数值放大动画 */
+@keyframes value-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+.value-updated {
+  animation: value-pop 0.4s ease-out;
+}
+
+/* ===== 风险指标色彩系统（财经终端级） ===== */
+.risk-critical { color: #f87171 !important; }
+.risk-warning  { color: #fbbf24 !important; }
+.risk-caution  { color: #f59e0b !important; }
+.risk-neutral  { color: #94a3b8 !important; }
+.risk-positive { color: #34d399 !important; }
+
+.bg-risk-critical { background: rgba(248,113,113,0.12) !important; }
+.bg-risk-warning  { background: rgba(251,191,36,0.12) !important; }
+.bg-risk-caution  { background: rgba(245,158,11,0.12) !important; }
+.bg-risk-positive { background: rgba(52,211,153,0.12) !important; }
+
+/* ===== 终端风格分隔线 ===== */
+.terminal-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, #334155, transparent 70%);
+  margin: 0;
+}
+
+/* ===== 仪表盘网格间隙优化 ===== */
+.dashboard-grid {
+  @apply grid gap-5;
+}
+
+/* ===== 轻量阴影叠加（Stripe 风格） ===== */
+.card-elevated {
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.04), 0 2px 12px rgba(0,0,0,0.25);
+}

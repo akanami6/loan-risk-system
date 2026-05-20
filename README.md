@@ -1,193 +1,519 @@
-# RiskGuard — 贷款风控评分管理系统
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Flask-3.1-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React">
+  <img src="https://img.shields.io/badge/ECharts-5.5-AA344D?style=for-the-badge&logo=apacheecharts&logoColor=white" alt="ECharts">
+  <img src="https://img.shields.io/badge/SQLAlchemy-ORM-red?style=for-the-badge" alt="SQLAlchemy">
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+  <br>
+  <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License">
+  <img src="https://img.shields.io/badge/version-2.1.0-brightgreen.svg" alt="Version">
+  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome">
+  <img src="https://img.shields.io/badge/AI-LLM%20Powered-violet.svg" alt="AI Powered">
+</p>
 
-基于 Flask + React 的全栈贷款风控评分管理系统，实现客户管理、风控评分、风险等级分类、数据仪表盘和 AI 智能分析等核心功能。
+<h1 align="center">
+  🛡️ RiskGuard
+  <br>
+  <sub>贷款风控评分管理系统</sub>
+</h1>
 
-## 技术栈
+<p align="center">
+  <strong>Loan Risk Scoring & Management System</strong>
+  <br>
+  <em>全栈 • AI 驱动 • 金融科技 SaaS</em>
+</p>
+
+<p align="center">
+  <a href="#-features-核心功能">Features</a> •
+  <a href="#-architecture-系统架构">Architecture</a> •
+  <a href="#-quick-start-快速开始">Quick Start</a> •
+  <a href="#-ai-engine-ai-风控引擎">AI Engine</a> •
+  <a href="#-dashboard-仪表盘">Dashboard</a> •
+  <a href="#-api-docs-api-文档">API</a> •
+  <a href="#-deployment-部署">Deploy</a>
+</p>
+
+---
+
+## 📖 Introduction 项目介绍
+
+**RiskGuard** 是一套面向消费金融场景的**全栈贷款风控评分管理系统**。系统实现了从客户信息采集、加权评分卡风控评分、五级风险分类，到 LLM 大模型驱动的 AI 风控报告生成、FinTech 风格数据仪表盘的完整业务闭环。
+
+项目采用**企业级三层架构**（API → Service → Repository），前后端分离，支持 Docker 一键部署。适合作为：
+
+- 🎓 **校招简历项目** — 展示全栈能力 + 架构设计 + AI 集成
+- 🏦 **金融科技原型** — 消费金融风控系统 POC
+- 📚 **教学案例** — 评分卡模型 + LLM Prompt Engineering
+
+> **RiskGuard** is a full-stack loan risk scoring and management system built for consumer finance scenarios. It features a weighted scorecard engine, LLM-powered AI risk reports, and a Bloomberg-style FinTech dashboard.
+
+---
+
+## ✨ Features 项目亮点
+
+<table>
+  <tr>
+    <td width="50%">
+      <h4>🎯 加权评分卡引擎</h4>
+      <p>6 维特征（年龄/收入/负债/信用分/逾期/工作稳定性）× 科学权重分配，输出 0-1000 分 + A~E 五级风险分类。完整复现银行零售信贷评分卡逻辑。</p>
+    </td>
+    <td width="50%">
+      <h4>🤖 AI 风控报告</h4>
+      <p>接入 DeepSeek / OpenRouter / Claude 三大 LLM 提供商。银行风控审批官人格，结构化 JSON 输出，Token 预算管理 + 重试 + 缓存，异常自动降级规则引擎。</p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h4>📊 FinTech 仪表盘</h4>
+      <p>8 KPI 卡片 + 实时预警横幅 + 风险热力图 + 信用分布直方图 + 月度趋势 + 资产组合健康度。Bloomberg/Stripe 深色主题，60s 自动刷新。</p>
+    </td>
+    <td>
+      <h4>🏗️ 企业级架构</h4>
+      <p>Flask 应用工厂 + Blueprint 路由分层 + Service/Repository 模式 + JWT 鉴权 + Flask-Limiter 限流 + 统一响应格式 + JSON 结构化日志。</p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h4>🔒 安全合规</h4>
+      <p>API Key 后端代理（前端不可见）· JWT + IP 限流双重保护 · SQLAlchemy 参数化防注入 · 全局异常处理不泄露内部错误 · 输入白名单校验。</p>
+    </td>
+    <td>
+      <h4>🐳 一键部署</h4>
+      <p>Docker Compose 编排 · 多阶段构建 · Nginx 反向代理 + Gzip · 健康检查 · 环境变量管理 · .env 配置即用。</p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🛠️ Tech Stack 技术栈
 
 | 层级 | 技术 | 说明 |
-|------|------|------|
-| 前端 | React 18 + Vite 5 + Tailwind CSS 3 | SPA 单页应用，深色主题 |
-| 图表 | ECharts 5 + echarts-for-react | 仪表盘、雷达图、散点图等 |
-| 图标 | lucide-react | 专业 SVG 图标 |
-| 后端 | Python Flask 3 | RESTful API |
-| 数据库 | SQLite + Flask-SQLAlchemy | 轻量级关系型数据库 |
-| 认证 | PyJWT (JWT Token) | 无状态 Token 认证 |
-| AI | 规则引擎 + Claude API（可选） | 智能风控分析报告 |
+|:---|:---|:---|
+| **Frontend** | React 18 · TailwindCSS 3 · ECharts 5 · React Router 6 · Axios · Lucide Icons | SPA 单页应用，深色主题 |
+| **Backend** | Python 3.11 · Flask 3.1 · SQLAlchemy · Flask-Limiter · PyJWT · tiktoken | 三层架构，RESTful API |
+| **AI / LLM** | OpenAI SDK · Anthropic SDK · DeepSeek · OpenRouter | 多提供商自适应 + Token 管理 |
+| **Database** | SQLite (Dev) · PostgreSQL (Prod-ready) · Flask-Migrate | ORM + 迁移管理 |
+| **DevOps** | Docker · Docker Compose · Nginx · Gzip | 一键编排部署 |
 
-## 功能特性
+---
 
-- **用户认证** — 登录/注册，JWT Token 鉴权，角色管理
-- **客户管理** — 客户信息 CRUD，搜索筛选，分页
-- **风控评分引擎** — 加权评分卡模型（6 维度 × 5 级评分），输出 0–1000 风控分
-- **风险等级分类** — A/B/C/D/E 五级风险等级，可视化风险徽章
-- **数据仪表盘** — 统计概览卡片、风险等级分布饼图、月度趋势柱状图
-- **风控分析详情** — 评分仪表盘、六维特征雷达图、AI 智能分析报告
-- **数据统计** — 年龄/收入分布图、逾期 vs 评分散点图、JSON 数据导出
-- **深色/浅色主题** — 一键切换，玻璃态卡片设计
-- **响应式布局** — 可折叠侧边栏，适配桌面/平板
-
-## 风控评分模型
-
-采用**加权评分卡模型**，根据 6 个特征维度计算综合风险评分：
-
-| 特征维度 | 权重 | 满分 | 评分逻辑 |
-|----------|------|------|----------|
-| 年龄 | 15% | 150 | 25–45 岁黄金年龄段满分 |
-| 月收入 | 25% | 250 | 收入越高分数越高 |
-| 负债收入比 | 25% | 250 | DTI ≤ 30% 满分 |
-| 信用分 | 20% | 200 | 央行信用分映射 |
-| 逾期次数 | 10% | 100 | 0 次逾期满分 |
-| 工作稳定性 | 5% | 50 | 1–5 级线性评分 |
-
-**风险等级**: A(≥850) → B(≥700) → C(≥550) → D(≥400) → E(<400)
-
-## 项目结构
+## 🏗️ Architecture 系统架构
 
 ```
-loan-risk-system/
-├── backend/
-│   ├── app.py              # Flask 应用工厂 + 业务路由
-│   ├── auth.py             # JWT 认证蓝图（登录/注册/Token验证）
-│   ├── config.py           # 应用配置（密钥/数据库路径）
-│   ├── models.py           # SQLAlchemy 模型（User/Customer）
-│   ├── risk_engine.py      # 加权评分卡风控引擎
-│   ├── ai_analysis.py      # AI 智能分析报告生成
-│   ├── seed_data.py        # 假数据生成器（50条客户数据）
-│   ├── run.py              # 开发服务器启动入口
-│   ├── requirements.txt    # Python 依赖
-│   └── loan_risk.db        # SQLite 数据库文件
-├── frontend/
+┌─────────────────────────────────────────────────────────────────┐
+│                        FRONTEND (React 18)                       │
+│  ┌──────────┐ ┌──────────┐ ┌───────────┐ ┌──────────────────┐  │
+│  │Dashboard │ │Customers │ │Statistics │ │  RiskAnalysis    │  │
+│  │ 仪表盘   │ │ 客户管理 │ │ 数据统计  │ │  AI 风控详情     │  │
+│  └────┬─────┘ └────┬─────┘ └─────┬─────┘ └────────┬─────────┘  │
+│       └─────────────┴─────────────┴───────────────┘             │
+│                         │ Axios + JWT                           │
+└─────────────────────────┼───────────────────────────────────────┘
+                          │  /api/*
+┌─────────────────────────┼───────────────────────────────────────┐
+│                    BACKEND (Flask 3.1)                           │
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │                   API Layer (Blueprint)                   │   │
+│  │  /auth  /customers  /customers/:id/ai-analysis  /stats   │   │
+│  ├──────────────────────────────────────────────────────────┤   │
+│  │                  Service Layer (业务逻辑)                 │   │
+│  │  RiskEngine  │  AIService (LLM)  │  StatisticsService     │   │
+│  ├──────────────────────────────────────────────────────────┤   │
+│  │               Repository Layer (数据访问)                 │   │
+│  │         CustomerRepository  │  UserRepository             │   │
+│  ├──────────────────────────────────────────────────────────┤   │
+│  │                  Model Layer (ORM)                       │   │
+│  │            Customer  │  User (SQLAlchemy)                │   │
+│  └──────────────────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │  Middleware: JWT Auth │ Flask-Limiter │ CORS │ Logger     │   │
+│  └──────────────────────────────────────────────────────────┘   │
+└─────────────────────────┬───────────────────────────────────────┘
+                          │
+    ┌─────────────────────┼─────────────────────┐
+    │                     │                     │
+    ▼                     ▼                     ▼
+┌──────────┐    ┌──────────────┐    ┌────────────────┐
+│ SQLite / │    │  DeepSeek    │    │  OpenRouter /  │
+│PostgreSQL│    │  API (LLM)  │    │  Claude API    │
+└──────────┘    └──────────────┘    └────────────────┘
+```
+
+### Backend Layered Architecture 后端分层设计
+
+```
+backend/app/
+├── api/               # 路由层 — 参数校验 + 权限 + 限流
+│   ├── auth.py        #   POST /api/auth/login, /register
+│   ├── customers.py   #   CRUD /api/customers
+│   ├── ai_analysis.py #   POST /api/customers/:id/ai-analysis
+│   └── statistics.py  #   GET  /api/statistics/*
+├── services/          # 业务层 — 核心逻辑
+│   ├── risk_engine.py        # 加权评分卡（6维特征）
+│   ├── ai_service.py         # LLM 多提供商 + Token 管理
+│   └── statistics_service.py # 统计计算（热力图/趋势/组合）
+├── repository/        # 数据层 — 数据库访问抽象
+│   ├── customer_repo.py
+│   └── user_repo.py
+├── models/            # 实体层 — ORM 定义
+│   ├── customer.py
+│   └── user.py
+├── middleware/        # 横切关注点
+│   └── auth.py        # JWT 装饰器
+└── utils/             # 工具模块
+    ├── response.py    # 统一 JSON 响应
+    ├── errors.py      # 自定义异常
+    ├── logger.py      # 结构化日志
+    └── validators.py  # 参数校验
+```
+
+---
+
+## 🚀 Quick Start 快速开始
+
+### Prerequisites 环境要求
+
+- **Python** ≥ 3.10
+- **Node.js** ≥ 18
+- **Docker** (可选)
+
+### Local Development 本地运行
+
+```bash
+# ===== 1. 克隆项目 =====
+git clone https://github.com/your-username/riskguard.git
+cd riskguard
+
+# ===== 2. 后端启动 =====
+cd backend
+cp .env.example .env
+# 编辑 .env，填入 AI API Key（至少填一个）
+# DEEPSEEK_API_KEY=sk-your-key-here
+
+pip install -r requirements.txt
+python scripts/seed_data.py    # 生成 50 条假数据
+python run.py                  # 启动 http://localhost:5000
+
+# ===== 3. 前端启动 =====
+cd ../frontend
+npm install
+npm run dev                    # 启动 http://localhost:5173
+```
+
+**登录**: `admin` / `admin123`
+
+### Docker Deployment 容器部署
+
+```bash
+# 配置环境变量
+cp backend/.env.example backend/.env
+# 编辑 backend/.env
+
+# 一键启动
+docker compose up -d
+
+# 初始化数据
+docker compose exec backend python scripts/seed_data.py
+
+# 访问 http://localhost
+```
+
+---
+
+## 🤖 AI Engine AI 风控引擎
+
+### LLM 提供商对比
+
+| 提供商 | 推荐模型 | 成本（约） | 延迟 | 推荐场景 |
+|--------|---------|-----------|------|---------|
+| **DeepSeek** | `deepseek-chat` (V3) | ¥1/百万token | <2s | ✅ 国内首选 |
+| **OpenRouter** | `qwen-2.5-7b-instruct` | ≈$0.0001/次 | <3s | 海外 / 免费额度 |
+| **Claude** | `claude-haiku-4-5` | $0.80/百万token | <3s | 最高质量 |
+
+### 银行级 Prompt 设计
+
+系统 prompt 模拟 **持牌消费金融公司风控审批官**（12年经验），输出风格：
+
+- ✅ 数据驱动，客观冷静
+- ✅ 第三人称，面向信贷审批人员
+- ✅ 金融风控术语（DTI / PD / LGD / FICO）
+- ✅ 结构化 JSON，严格 schema 约束
+- ❌ 无寒暄语，无 AI 助手语气
+- ❌ 不编造未知信息
+
+### 输出示例
+
+```json
+{
+  "risk_summary": "申请人处于职业黄金期，收入水平高且稳定，DTI 11.9%处健康区间，信用记录优秀无逾期，综合还款能力与意愿均强。",
+  "risk_level": "A",
+  "risk_score": 920,
+  "key_risk_factors": [],
+  "credit_strengths": [
+    {"factor": "收入偿付能力充足", "detail": "月收入35000元，DTI仅11.9%，偿债压力极小"},
+    {"factor": "信用历史优秀", "detail": "央行信用分780，历史零逾期，还款意愿强"}
+  ],
+  "loan_recommendation": {
+    "decision": "建议放款",
+    "max_amount": 300000,
+    "suggested_rate": "5.5%-8.5%",
+    "conditions": ["常规征信查询", "核实工资流水近6个月"]
+  },
+  "risk_mitigation": ["贷后按季跟踪还款表现", "设置额度使用率预警线70%"]
+}
+```
+
+### 安全与成本控制
+
+| 机制 | 说明 |
+|------|------|
+| **API Key 代理** | Key 仅存 `.env` → 后端内存，前端完全不可见 |
+| **Token 预算** | tiktoken 精确计数，超限自动压缩 prompt |
+| **成本分层** | Tier 1/2/3 控制输出长度（400/600/900 token） |
+| **重试 + 退避** | 指数退避（1s→2s），最多 2 次重试 |
+| **内存缓存** | 相同输入 1h 内不重复调用 API |
+| **自动降级** | LLM 不可用时回退规则引擎，不影响业务 |
+
+---
+
+## 📊 Dashboard 仪表盘
+
+```
+┌───────────────────────────────────────────────────────────┐
+│  🛡️ 风控仪表盘  RiskGuard 实时风险监控  [自动刷新·60s]  │
+├───────────────────────────────────────────────────────────┤
+│  ⚠️ 坏账率预警 — 当前 44% (展开详情)                      │
+│  ⚠️ 逾期率过高 — 50%                                      │
+├──────────┬──────────┬──────────┬──────────────────────────┤
+│ 客户总数  │ 平均评分  │ 通过率    │ 坏账率(红色预警)         │
+│   50 ↑   │  590.6   │  24%     │  44% ▲偏高               │
+├──────────┼──────────┼──────────┼──────────────────────────┤
+│ 逾期率    │ 今日新增  │ 总授信敞口│ 平均信用分               │
+│  50% ⚠  │    0     │  ¥398万  │  658  ████████░░ 69%     │
+├──────────┴──────────┼──────────┴──────────────────────────┤
+│  🥧 风险等级环形图   │  📊 信用分直方图（红→绿渐变）       │
+├─────────────────────┼─────────────────────────────────────┤
+│  📈 月度风险趋势(12月)│  🔥 风险热力图(年龄×收入)           │
+├─────────────────────┴─────────────────────────────────────┤
+│  ⚠️ 高风险客户预警（10人，DTI/信用分/逾期标红）            │
+│  📋 最近客户  ·  资产组合健康度（5等级占比 + 集中度风险）   │
+└───────────────────────────────────────────────────────────┘
+```
+
+### 可视化组件
+
+- **8 张 KPI 卡片** — Stripe 风格渐变 + 趋势指示 + 进度条 + 预警脉冲
+- **3 级预警横幅** — 🔴 Critical / 🟡 Warning / 🔵 Info，可展开详情
+- **4 种图表** — 环形图 / 直方图 / 折线柱状混合 / 热力图
+- **骨架屏加载** — KPI / 图表 / 表格 / 预警 4 种占位
+- **60s 自动刷新** — 开关可控
+
+---
+
+## 📡 API Docs API 文档
+
+> Base URL: `http://localhost:5000/api`
+
+### Authentication 认证
+
+| Method | Endpoint | Description |
+|:---|:---|:---|
+| `POST` | `/auth/register` | 注册 `{username, password}` |
+| `POST` | `/auth/login` | 登录 → 返回 JWT Token |
+| `GET` | `/auth/me` | 当前用户信息 |
+
+### Customers 客户管理
+
+| Method | Endpoint | Auth | Description |
+|:---|:---|:---|:---|
+| `GET` | `/customers?page=&search=&risk_level=` | Bearer | 分页列表 |
+| `GET` | `/customers/:id` | Bearer | 客户详情 + AI 报告 |
+| `POST` | `/customers` | Bearer | 新增客户（自动计算评分） |
+| `PUT` | `/customers/:id` | Bearer | 更新客户（重新评分） |
+| `DELETE` | `/customers/:id` | Bearer | 删除客户 |
+| `POST` | `/customers/:id/ai-analysis` | Bearer | 🤖 生成 AI 风控报告 |
+
+### Statistics 数据统计
+
+| Method | Endpoint | Description |
+|:---|:---|:---|
+| `GET` | `/statistics/overview` | KPI 概览（含坏账率/逾期率） |
+| `GET` | `/statistics/charts` | 多维图表数据 |
+| `GET` | `/statistics/heatmap` | 🔥 风险热力图 |
+| `GET` | `/statistics/high-risk?limit=` | ⚠️ 高风险客户列表 |
+| `GET` | `/statistics/portfolio` | 资产组合健康度 |
+| `GET` | `/statistics/export` | 📥 数据导出 JSON |
+
+### System 系统
+
+| Method | Endpoint | Description |
+|:---|:---|:---|
+| `GET` | `/health` | 健康检查 + AI 提供商状态 |
+
+### Unified Response 统一响应格式
+
+```json
+// Success
+{ "code": 200, "data": {...}, "message": "ok" }
+
+// Paginated
+{ "code": 200, "data": [...], "pagination": { "total": 50, "page": 1, "per_page": 10, "pages": 5 }, "message": "ok" }
+
+// Error
+{ "code": 401, "data": null, "message": "请先登录" }
+```
+
+---
+
+## 📁 Project Structure 项目结构
+
+```
+riskguard/
+├── backend/                          # Flask REST API
+│   ├── app/                          #   应用主包（分层架构）
+│   │   ├── __init__.py               #     Flask 工厂 (create_app)
+│   │   ├── config.py                 #     多环境配置 (Dev/Prod/Test)
+│   │   ├── extensions.py             #     SQLAlchemy / Migrate / Limiter
+│   │   ├── api/                      #     ── API 路由层 ──
+│   │   │   ├── auth.py               #        认证 (JWT)
+│   │   │   ├── customers.py          #        客户 CRUD
+│   │   │   ├── ai_analysis.py        #        AI 风控分析
+│   │   │   └── statistics.py         #        数据仪表盘
+│   │   ├── services/                 #     ── 业务逻辑层 ──
+│   │   │   ├── risk_engine.py        #        加权评分卡引擎
+│   │   │   ├── ai_service.py         #        LLM 多提供商服务
+│   │   │   └── statistics_service.py #        统计分析服务
+│   │   ├── repository/               #     ── 数据访问层 ──
+│   │   │   ├── customer_repo.py      #        客户仓储 (DAO)
+│   │   │   └── user_repo.py          #        用户仓储 (DAO)
+│   │   ├── models/                   #     ── ORM 实体层 ──
+│   │   │   ├── customer.py           #        客户表定义
+│   │   │   └── user.py               #        用户表定义
+│   │   ├── middleware/auth.py        #     JWT 鉴权装饰器
+│   │   └── utils/                    #     工具模块
+│   │       ├── response.py           #        统一 JSON 响应
+│   │       ├── errors.py             #        自定义异常类
+│   │       ├── logger.py             #        结构化日志
+│   │       └── validators.py         #        输入校验
+│   ├── scripts/seed_data.py          #   假数据生成（50条）
+│   ├── migrations/                   #   Flask-Migrate 迁移脚本
+│   ├── tests/                        #   单元测试
+│   ├── Dockerfile                    #   后端容器镜像
+│   ├── requirements.txt
+│   ├── .env.example
+│   └── run.py                        #   入口
+│
+├── frontend/                         # React SPA
 │   ├── src/
-│   │   ├── App.jsx         # 路由配置 + Toast 容器
-│   │   ├── main.jsx        # 应用入口
-│   │   ├── index.css       # 全局样式 + TailwindCSS
-│   │   ├── api/index.js    # Axios 封装（拦截器/Token注入）
-│   │   ├── context/AuthContext.jsx  # 认证状态管理
-│   │   ├── components/     # 可复用组件
-│   │   │   ├── Layout.jsx          # 整体布局（侧边栏+顶栏+内容）
-│   │   │   ├── Sidebar.jsx         # 侧边导航栏
-│   │   │   ├── Header.jsx          # 顶栏（搜索+用户+主题）
-│   │   │   ├── StatCard.jsx        # 统计卡片
-│   │   │   ├── ChartCard.jsx       # 图表容器
-│   │   │   ├── RiskBadge.jsx       # 风险等级徽章
-│   │   │   ├── ConfirmDialog.jsx   # 确认弹窗
-│   │   │   └── ProtectedRoute.jsx  # 路由守卫
-│   │   └── pages/          # 页面组件
-│   │       ├── Login.jsx           # 登录/注册页
-│   │       ├── Dashboard.jsx       # 仪表盘首页
-│   │       ├── Customers.jsx       # 客户管理页
-│   │       ├── RiskAnalysis.jsx    # 风控分析详情页
-│   │       └── Statistics.jsx      # 数据统计页
-│   ├── index.html
-│   ├── package.json
-│   ├── vite.config.js
-│   └── tailwind.config.js
-├── .gitignore
+│   │   ├── pages/                    #   页面
+│   │   │   ├── Dashboard.jsx         #      FinTech 仪表盘
+│   │   │   ├── Customers.jsx         #      客户管理
+│   │   │   ├── RiskAnalysis.jsx      #      风控分析详情
+│   │   │   ├── Statistics.jsx        #      数据统计
+│   │   │   └── Login.jsx             #      登录
+│   │   ├── components/               #   通用组件 (13个)
+│   │   │   ├── KpiCard.jsx           #      KPI 卡片
+│   │   │   ├── AlertBanner.jsx       #      预警横幅
+│   │   │   ├── ErrorBoundary.jsx     #      错误边界
+│   │   │   ├── Skeleton.jsx          #      骨架屏
+│   │   │   └── ...                   #      更多
+│   │   ├── hooks/useDashboard.js     #   自定义 Hook
+│   │   ├── api/index.js              #   Axios 封装
+│   │   └── context/AuthContext.jsx   #   认证状态
+│   ├── Dockerfile                    #   多阶段构建
+│   ├── nginx.conf                    #   Nginx SPA 配置
+│   └── package.json
+│
+├── docker-compose.yml                # 一键编排 (backend + frontend)
 └── README.md
 ```
 
-## 快速开始
+---
 
-### 环境要求
+## 🎬 Demo 演示
 
-- Python 3.9+
-- Node.js 18+
-- npm 8+
+> *Screenshots / GIF demos — replace with actual screenshots*
 
-### 1. 克隆项目
-
-```bash
-git clone <your-repo-url>
-cd loan-risk-system
+```html
+<!-- Demo GIF 占位 — 替换为实际截图链接 -->
+<p align="center">
+  <img src="./docs/dashboard-demo.gif" width="90%" alt="Dashboard Demo">
+  <br>
+  <em>Dashboard 仪表盘实时风险监控</em>
+</p>
 ```
 
-### 2. 启动后端
+### 页面截图
+
+| 仪表盘 | 客户管理 |
+|:---:|:---:|
+| ![Dashboard](./docs/screenshots/dashboard.png) | ![Customers](./docs/screenshots/customers.png) |
+| **AI 风控报告** | **数据统计** |
+| ![AI Report](./docs/screenshots/ai-report.png) | ![Statistics](./docs/screenshots/statistics.png) |
+
+> 📸 运行项目后，使用浏览器截图工具截取以上页面，放入 `docs/screenshots/` 目录即可。
+
+### 快速截图指南
 
 ```bash
-cd backend
+# 1. 启动项目
+cd backend && python run.py &
+cd frontend && npm run dev &
 
-# 创建虚拟环境（推荐）
-python -m venv venv
-venv\Scripts\activate  # Windows
-# source venv/bin/activate  # macOS/Linux
+# 2. 打开浏览器访问
+# http://localhost:5173           → 仪表盘截图
+# http://localhost:5173/customers → 客户管理截图
+# http://localhost:5173/customers/1 → AI 风控详情截图
+# http://localhost:5173/statistics → 数据统计截图
 
-# 安装依赖
-pip install -r requirements.txt
-
-# 初始化数据库并生成假数据
-python seed_data.py
-
-# 启动 Flask 开发服务器
-python run.py
+# 3. 截图保存至 docs/screenshots/
 ```
 
-后端运行在 http://localhost:5000
+---
 
-### 3. 启动前端
+## 🗺️ Roadmap 未来规划
+
+- [ ] **PostgreSQL 支持** — 替换 SQLite 为生产级数据库
+- [ ] **Redis 缓存层** — 评分结果缓存 + 分布式限流
+- [ ] **用户权限系统** — RBAC 角色（管理员/分析师/审核员）
+- [ ] **报告导出 PDF** — AI 风控报告一键导出
+- [ ] **实时消息推送** — WebSocket 高风险客户实时预警
+- [ ] **模型监控面板** — 评分卡 KS/AUC 监控 + 漂移检测
+- [ ] **批量导入** — Excel/CSV 客户数据批量导入
+- [ ] **CI/CD Pipeline** — GitHub Actions 自动化测试与部署
+- [ ] **单元测试覆盖** — Pytest ≥ 80% 覆盖率
+- [ ] **i18n 国际化** — 中英文界面切换
+
+---
+
+## 🤝 Contributing 贡献指南
 
 ```bash
-cd frontend
+# 1. Fork 本仓库
+# 2. 创建特性分支
+git checkout -b feature/amazing-feature
 
-# 安装依赖
-npm install
+# 3. 提交代码
+git commit -m 'feat: add amazing feature'
 
-# 启动 Vite 开发服务器
-npm run dev
+# 4. 推送分支
+git push origin feature/amazing-feature
+
+# 5. 提交 Pull Request
 ```
 
-前端运行在 http://localhost:5173
+---
 
-### 4. 登录系统
+## 📄 License 许可证
 
-| 账号 | 密码 | 角色 |
-|------|------|------|
-| `admin` | `admin123` | 系统管理员 |
-| `analyst` | `analyst123` | 风控分析师 |
+本项目采用 **MIT License**，仅供学习和展示用途。
 
-## API 接口
+---
 
-| 方法 | 路径 | 说明 |
-|------|------|------|
-| POST | `/api/auth/register` | 用户注册 |
-| POST | `/api/auth/login` | 用户登录 |
-| GET | `/api/auth/me` | 获取当前用户 |
-| GET | `/api/customers` | 客户列表（搜索/筛选/分页） |
-| GET | `/api/customers/:id` | 客户详情（含 AI 分析） |
-| POST | `/api/customers` | 新增客户（自动评分） |
-| PUT | `/api/customers/:id` | 更新客户（重新评分） |
-| DELETE | `/api/customers/:id` | 删除客户 |
-| GET | `/api/statistics/overview` | 仪表盘概览数据 |
-| GET | `/api/statistics/charts` | 图表数据 |
-| GET | `/api/statistics/export` | 导出客户数据 JSON |
-
-## AI 风控分析
-
-系统内置两种 AI 分析模式：
-
-1. **规则引擎（默认）** — 基于特征贡献度的模拟 AI 分析，无需外部依赖
-2. **Claude API（可选）** — 接入真实大语言模型，生成更智能的分析报告
-
-使用 Claude API 需设置环境变量 `ANTHROPIC_API_KEY`。
-
-## 部署上线
-
-### 前端构建
-
-```bash
-cd frontend
-npm run build
-# 产出 dist/ 目录，部署至 Nginx / Vercel / Netlify 等
-```
-
-### 后端部署
-
-```bash
-cd backend
-pip install gunicorn
-gunicorn -w 4 -b 0.0.0.0:5000 app:create_app()
-# 配合 Nginx 反向代理，或部署至云服务器
-```
-
-## License
-
-MIT — 仅供学习与展示使用。
+<p align="center">
+  <sub>Built with ❤️ | RiskGuard v2.1 | © 2025</sub>
+  <br>
+  <sub>Flask + React + AI/LLM | Full-Stack FinTech SaaS</sub>
+</p>
