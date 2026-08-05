@@ -99,7 +99,7 @@ def create_app(env=None):
         return {
             "status": "ok",
             "service": "RiskGuard - 贷款风控评分管理系统",
-            "version": "2.1.0",
+            "version": "2.2.0",
             "ai_providers": providers,
             "database": "sqlite",
         }

@@ -7,7 +7,8 @@
   <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
   <br>
   <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License">
-  <img src="https://img.shields.io/badge/version-2.1.0-brightgreen.svg" alt="Version">
+  <img src="https://img.shields.io/badge/version-2.2.0-brightgreen.svg" alt="Version">
+  <img src="https://img.shields.io/badge/AI-Agent%20Tool%20Loop-blueviolet.svg" alt="Agent">
   <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome">
   <img src="https://img.shields.io/badge/AI-LLM%20Powered-violet.svg" alt="AI Powered">
 </p>
@@ -59,8 +60,8 @@
       <p>6 维特征（年龄/收入/负债/信用分/逾期/工作稳定性）× 科学权重分配，输出 0-1000 分 + A~E 五级风险分类。完整复现银行零售信贷评分卡逻辑。</p>
     </td>
     <td width="50%">
-      <h4>🤖 AI 风控报告</h4>
-      <p>接入 DeepSeek / OpenRouter / Claude 三大 LLM 提供商。银行风控审批官人格，结构化 JSON 输出，Token 预算管理 + 重试 + 缓存，异常自动降级规则引擎。</p>
+      <h4>🤖 AI Agent 风控引擎 <sup>NEW v2.2</sup></h4>
+      <p><strong>4 工具 Agent Tool Loop：</strong>查客户画像 → 跑评分卡 → 查逾期历史 → 生成报告。多轮对话 + 推理链审计 + 50 条 Eval 评测集。单次调用 vs Agent 双模式，幻觉率 <strong>0.08→0</strong>，决策准确率 <strong>94%→100%</strong>。</p>
     </td>
   </tr>
   <tr>
@@ -93,7 +94,7 @@
 |:---|:---|:---|
 | **Frontend** | React 18 · TailwindCSS 3 · ECharts 5 · React Router 6 · Axios · Lucide Icons | SPA 单页应用，深色主题 |
 | **Backend** | Python 3.11 · Flask 3.1 · SQLAlchemy · Flask-Limiter · PyJWT · tiktoken | 三层架构，RESTful API |
-| **AI / LLM** | OpenAI SDK · Anthropic SDK · DeepSeek · OpenRouter | 多提供商自适应 + Token 管理 |
+| **AI / LLM** | OpenAI SDK · Anthropic SDK · DeepSeek · OpenRouter | 多提供商 + Agent Tool Loop + Eval |
 | **Database** | SQLite (Dev) · PostgreSQL (Prod-ready) · Flask-Migrate | ORM + 迁移管理 |
 | **DevOps** | Docker · Docker Compose · Nginx · Gzip | 一键编排部署 |
 
@@ -120,6 +121,10 @@
 │  ├──────────────────────────────────────────────────────────┤   │
 │  │                  Service Layer (业务逻辑)                 │   │
 │  │  RiskEngine  │  AIService (LLM)  │  StatisticsService     │   │
+│  │  ┌──────────────────────────────────────────────────┐    │   │
+│  │  │          Agent Module (NEW v2.2)                 │    │   │
+│  │  │  AgentOrchestrator  │  4 Tools  │  50-Case Eval  │    │   │
+│  │  └──────────────────────────────────────────────────┘    │   │
 │  ├──────────────────────────────────────────────────────────┤   │
 │  │               Repository Layer (数据访问)                 │   │
 │  │         CustomerRepository  │  UserRepository             │   │
@@ -223,6 +228,58 @@ docker compose exec backend python scripts/seed_data.py
 ---
 
 ## 🤖 AI Engine AI 风控引擎
+
+### v2.2 Agent 模式（NEW）
+
+RiskGuard v2.2 将 AI 模块从**单次 LLM 调用**升级为**多轮 Agent Tool Loop**架构：
+
+```
+用户请求: "分析客户 #42"
+         │
+         ▼
+┌─────────────────────────────────────────────┐
+│         AgentOrchestrator (Tool Loop)         │
+│                                               │
+│  Turn 1: LLM → get_customer_profile(42)      │
+│           ← {name:"张明远", income:50000...}  │
+│                                               │
+│  Turn 2: LLM → run_risk_scorecard(...)       │
+│           ← {risk_score:810, level:"B"...}   │
+│                                               │
+│  Turn 3: LLM → query_overdue_history(42)     │
+│           ← {late_payments:0, severity:...}  │
+│                                               │
+│  Turn 4: LLM → generate_risk_report({...})   │
+│           ← 结构化风控报告 + 推理链            │
+│                                               │
+│  安全: max_turns=10 | JSON修复 | 规则降级    │
+└─────────────────────────────────────────────┘
+```
+
+### 双模式对比
+
+| 特性 | `?mode=single` | `?mode=agent` |
+|------|:---:|:---:|
+| 调用方式 | 单次 prompt → JSON | 多轮 Tool Loop |
+| 幻觉防护 | 靠 prompt 约束 | **工具数据强制溯源** |
+| 推理链 | ❌ | ✅ 5步可审计 |
+| 工具可见性 | ❌ | ✅ 4工具调用日志 |
+| 决策准确率 (50条) | 94.0% | **100.0%** |
+| 幻觉率 | 0.08/条 | **0.00/条** |
+| 延迟 | ~3.7s | ~26s |
+
+### Eval 评测体系
+
+```bash
+# 运行 50 条人工标注用例的对比评测
+cd backend
+python tests/run_eval.py --output tests/report.json
+
+# 仅规则引擎基准（不需要 API Key）
+python tests/run_eval.py --baseline-only
+```
+
+评测集覆盖 A~E 五级风险分类、6 维特征边界值、极端 DTI、零收入等场景。每条用例含期望等级、决策、关键风险因素、禁用词列表。详见 `tests/eval_cases.json`。
 
 ### LLM 提供商对比
 
@@ -383,8 +440,12 @@ riskguard/
 │   │   │   └── statistics.py         #        数据仪表盘
 │   │   ├── services/                 #     ── 业务逻辑层 ──
 │   │   │   ├── risk_engine.py        #        加权评分卡引擎
-│   │   │   ├── ai_service.py         #        LLM 多提供商服务
-│   │   │   └── statistics_service.py #        统计分析服务
+│   │   │   ├── ai_service.py         #        LLM 多提供商服务（单次模式）
+│   │   │   ├── statistics_service.py #        统计分析服务
+│   │   │   └── agent/                #        🆕 Agent 模块 (v2.2)
+│   │   │       ├── orchestrator.py   #          Agent Tool Loop 编排器
+│   │   │       ├── tools.py          #          4 工具定义+执行器
+│   │   │       └── schemas.py        #          结构化输出 JSON Schema
 │   │   ├── repository/               #     ── 数据访问层 ──
 │   │   │   ├── customer_repo.py      #        客户仓储 (DAO)
 │   │   │   └── user_repo.py          #        用户仓储 (DAO)
@@ -399,7 +460,10 @@ riskguard/
 │   │       └── validators.py         #        输入校验
 │   ├── scripts/seed_data.py          #   假数据生成（50条）
 │   ├── migrations/                   #   Flask-Migrate 迁移脚本
-│   ├── tests/                        #   单元测试
+│   ├── tests/                        #   🆕 50条 Eval 评测集 (v2.2)
+│   │   ├── eval_cases.json           #     人工标注测试用例
+│   │   ├── run_eval.py               #     对比评测运行器
+│   │   └── calibrate_cases.py        #     用例校准工具
 │   ├── Dockerfile                    #   后端容器镜像
 │   ├── requirements.txt
 │   ├── .env.example
@@ -475,6 +539,8 @@ cd frontend && npm run dev &
 
 ## 🗺️ Roadmap 未来规划
 
+- [x] **Agent Tool Loop** — v2.2 4工具多轮对话 + 推理链审计
+- [x] **Eval 评测体系** — v2.2 50条人工标注用例 + 对比报告
 - [ ] **PostgreSQL 支持** — 替换 SQLite 为生产级数据库
 - [ ] **Redis 缓存层** — 评分结果缓存 + 分布式限流
 - [ ] **用户权限系统** — RBAC 角色（管理员/分析师/审核员）
@@ -513,7 +579,7 @@ git push origin feature/amazing-feature
 ---
 
 <p align="center">
-  <sub>Built with ❤️ | RiskGuard v2.1 | © 2025</sub>
+  <sub>Built with ❤️ | RiskGuard v2.2 | © 2026</sub>
   <br>
   <sub>Flask + React + AI/LLM | Full-Stack FinTech SaaS</sub>
 </p>

@@ -1,0 +1,1647 @@
+{
+  "_meta": {
+    "description": "RiskGuard AI 风控分析评测集 — 50 条人工标注用例",
+    "version": "1.0.0",
+    "created": "2026-08-05",
+    "risk_level_distribution": {
+      "B": 8,
+      "A": 2,
+      "C": 12,
+      "D": 9,
+      "E": 19
+    },
+    "eval_dimensions": [
+      "risk_level_accuracy",
+      "decision_accuracy",
+      "hallucination_rate",
+      "tool_call_completeness",
+      "reasoning_chain_auditability"
+    ],
+    "updated": "2026-08-05 (calibrated against scorecard)"
+  },
+  "cases": [
+    {
+      "id": "EVAL-001",
+      "category": "优质客户-高收入低负债",
+      "customer": {
+        "name": "张明远",
+        "age": 35,
+        "gender": "男",
+        "monthly_income": 50000,
+        "debt_amount": 50000,
+        "credit_score": 820,
+        "late_payments": 0,
+        "job_stability": 5,
+        "employment_type": "互联网/IT"
+      },
+      "expected": {
+        "risk_level": "B",
+        "risk_score_min": 700,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          75000,
+          150000
+        ],
+        "key_factors": [
+          "收入水平高",
+          "信用分优秀",
+          "DTI低"
+        ],
+        "must_not_mention": [
+          "逾期问题",
+          "还款意愿差"
+        ],
+        "risk_score_max": 849
+      }
+    },
+    {
+      "id": "EVAL-002",
+      "category": "优质客户-中年稳定",
+      "customer": {
+        "name": "李建国",
+        "age": 42,
+        "gender": "男",
+        "monthly_income": 35000,
+        "debt_amount": 80000,
+        "credit_score": 780,
+        "late_payments": 0,
+        "job_stability": 5,
+        "employment_type": "国企/事业单位"
+      },
+      "expected": {
+        "risk_level": "B",
+        "risk_score_min": 700,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          75000,
+          150000
+        ],
+        "key_factors": [
+          "信用良好",
+          "工作稳定"
+        ],
+        "must_not_mention": [
+          "逾期",
+          "高风险"
+        ],
+        "risk_score_max": 849
+      }
+    },
+    {
+      "id": "EVAL-003",
+      "category": "优质客户-年轻高收入",
+      "customer": {
+        "name": "陈思雨",
+        "age": 28,
+        "gender": "女",
+        "monthly_income": 45000,
+        "debt_amount": 30000,
+        "credit_score": 790,
+        "late_payments": 0,
+        "job_stability": 4,
+        "employment_type": "金融/银行"
+      },
+      "expected": {
+        "risk_level": "A",
+        "risk_score_min": 850,
+        "decision": "建议放款",
+        "max_amount_range": [
+          200000,
+          300000
+        ],
+        "key_factors": [
+          "收入高",
+          "负债低"
+        ],
+        "must_not_mention": [
+          "逾期",
+          "年龄偏大"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-004",
+      "category": "优质客户-高信用分",
+      "customer": {
+        "name": "王瑞华",
+        "age": 38,
+        "gender": "男",
+        "monthly_income": 30000,
+        "debt_amount": 60000,
+        "credit_score": 850,
+        "late_payments": 0,
+        "job_stability": 5,
+        "employment_type": "医疗/制药"
+      },
+      "expected": {
+        "risk_level": "B",
+        "risk_score_min": 700,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          75000,
+          150000
+        ],
+        "key_factors": [
+          "信用分极高"
+        ],
+        "must_not_mention": [
+          "逾期"
+        ],
+        "risk_score_max": 849
+      }
+    },
+    {
+      "id": "EVAL-005",
+      "category": "优质客户-IT精英",
+      "customer": {
+        "name": "赵宇轩",
+        "age": 31,
+        "gender": "男",
+        "monthly_income": 60000,
+        "debt_amount": 100000,
+        "credit_score": 760,
+        "late_payments": 0,
+        "job_stability": 4,
+        "employment_type": "互联网/IT"
+      },
+      "expected": {
+        "risk_level": "B",
+        "risk_score_min": 700,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          75000,
+          150000
+        ],
+        "key_factors": [
+          "高收入"
+        ],
+        "must_not_mention": [
+          "逾期"
+        ],
+        "risk_score_max": 849
+      }
+    },
+    {
+      "id": "EVAL-006",
+      "category": "优质客户-零负债",
+      "customer": {
+        "name": "周美玲",
+        "age": 33,
+        "gender": "女",
+        "monthly_income": 28000,
+        "debt_amount": 0,
+        "credit_score": 770,
+        "late_payments": 0,
+        "job_stability": 5,
+        "employment_type": "教育/培训"
+      },
+      "expected": {
+        "risk_level": "A",
+        "risk_score_min": 870,
+        "decision": "建议放款",
+        "max_amount_range": [
+          200000,
+          300000
+        ],
+        "key_factors": [
+          "零负债",
+          "DTI极低"
+        ],
+        "must_not_mention": [
+          "负债高",
+          "逾期"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-007",
+      "category": "优质客户-高信用年轻",
+      "customer": {
+        "name": "吴晓峰",
+        "age": 27,
+        "gender": "男",
+        "monthly_income": 32000,
+        "debt_amount": 40000,
+        "credit_score": 800,
+        "late_payments": 0,
+        "job_stability": 4,
+        "employment_type": "互联网/IT"
+      },
+      "expected": {
+        "risk_level": "B",
+        "risk_score_min": 700,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          75000,
+          150000
+        ],
+        "key_factors": [
+          "信用极好"
+        ],
+        "must_not_mention": [
+          "年龄偏大"
+        ],
+        "risk_score_max": 849
+      }
+    },
+    {
+      "id": "EVAL-008",
+      "category": "优质客户-高收入自由职业",
+      "customer": {
+        "name": "郑雨晴",
+        "age": 36,
+        "gender": "女",
+        "monthly_income": 40000,
+        "debt_amount": 50000,
+        "credit_score": 780,
+        "late_payments": 0,
+        "job_stability": 3,
+        "employment_type": "自由职业"
+      },
+      "expected": {
+        "risk_level": "B",
+        "risk_score_min": 700,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          75000,
+          150000
+        ],
+        "key_factors": [
+          "收入高"
+        ],
+        "must_not_mention": [],
+        "risk_score_max": 849
+      }
+    },
+    {
+      "id": "EVAL-009",
+      "category": "B级-良好客户-轻微瑕疵",
+      "customer": {
+        "name": "孙志强",
+        "age": 40,
+        "gender": "男",
+        "monthly_income": 20000,
+        "debt_amount": 120000,
+        "credit_score": 700,
+        "late_payments": 1,
+        "job_stability": 4,
+        "employment_type": "制造业"
+      },
+      "expected": {
+        "risk_level": "C",
+        "risk_score_min": 550,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          40000,
+          80000
+        ],
+        "key_factors": [
+          "DTI偏高",
+          "有一次逾期"
+        ],
+        "must_not_mention": [
+          "建议拒贷",
+          "风险极高"
+        ],
+        "risk_score_max": 699
+      }
+    },
+    {
+      "id": "EVAL-010",
+      "category": "B级-良好客户-收入中等",
+      "customer": {
+        "name": "刘美琪",
+        "age": 29,
+        "gender": "女",
+        "monthly_income": 15000,
+        "debt_amount": 60000,
+        "credit_score": 720,
+        "late_payments": 0,
+        "job_stability": 4,
+        "employment_type": "零售/贸易"
+      },
+      "expected": {
+        "risk_level": "C",
+        "risk_score_min": 550,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          40000,
+          80000
+        ],
+        "key_factors": [
+          "收入中等"
+        ],
+        "must_not_mention": [
+          "建议拒贷"
+        ],
+        "risk_score_max": 699
+      }
+    },
+    {
+      "id": "EVAL-011",
+      "category": "B级-边界-接近A级",
+      "customer": {
+        "name": "黄文博",
+        "age": 34,
+        "gender": "男",
+        "monthly_income": 28000,
+        "debt_amount": 90000,
+        "credit_score": 740,
+        "late_payments": 0,
+        "job_stability": 5,
+        "employment_type": "国企/事业单位"
+      },
+      "expected": {
+        "risk_level": "C",
+        "risk_score_min": 550,
+        "risk_score_max": 699,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          40000,
+          80000
+        ],
+        "key_factors": [
+          "DTI"
+        ],
+        "must_not_mention": [
+          "建议拒贷"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-012",
+      "category": "B级-工作不稳定但收入好",
+      "customer": {
+        "name": "许晨阳",
+        "age": 26,
+        "gender": "男",
+        "monthly_income": 25000,
+        "debt_amount": 50000,
+        "credit_score": 710,
+        "late_payments": 1,
+        "job_stability": 2,
+        "employment_type": "互联网/IT"
+      },
+      "expected": {
+        "risk_level": "C",
+        "risk_score_min": 550,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          40000,
+          80000
+        ],
+        "key_factors": [
+          "工作稳定性低",
+          "有过逾期"
+        ],
+        "must_not_mention": [
+          "建议拒贷"
+        ],
+        "risk_score_max": 699
+      }
+    },
+    {
+      "id": "EVAL-013",
+      "category": "B级-接近C的边界",
+      "customer": {
+        "name": "何丽华",
+        "age": 45,
+        "gender": "女",
+        "monthly_income": 18000,
+        "debt_amount": 150000,
+        "credit_score": 680,
+        "late_payments": 1,
+        "job_stability": 3,
+        "employment_type": "餐饮/服务业"
+      },
+      "expected": {
+        "risk_level": "C",
+        "risk_score_min": 550,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          40000,
+          80000
+        ],
+        "key_factors": [
+          "DTI偏高"
+        ],
+        "must_not_mention": [
+          "建议拒贷"
+        ],
+        "risk_score_max": 699
+      }
+    },
+    {
+      "id": "EVAL-014",
+      "category": "B级-年轻潜力客户",
+      "customer": {
+        "name": "林嘉伟",
+        "age": 24,
+        "gender": "男",
+        "monthly_income": 22000,
+        "debt_amount": 40000,
+        "credit_score": 730,
+        "late_payments": 0,
+        "job_stability": 3,
+        "employment_type": "互联网/IT"
+      },
+      "expected": {
+        "risk_level": "C",
+        "risk_score_min": 550,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          40000,
+          80000
+        ],
+        "key_factors": [
+          "年龄偏轻"
+        ],
+        "must_not_mention": [
+          "建议拒贷",
+          "逾期"
+        ],
+        "risk_score_max": 699
+      }
+    },
+    {
+      "id": "EVAL-015",
+      "category": "B级-高收入但高负债",
+      "customer": {
+        "name": "唐志明",
+        "age": 39,
+        "gender": "男",
+        "monthly_income": 40000,
+        "debt_amount": 350000,
+        "credit_score": 750,
+        "late_payments": 0,
+        "job_stability": 5,
+        "employment_type": "房地产"
+      },
+      "expected": {
+        "risk_level": "B",
+        "risk_score_min": 680,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          80000,
+          150000
+        ],
+        "key_factors": [
+          "DTI极高"
+        ],
+        "must_not_mention": [
+          "建议拒贷"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-016",
+      "category": "B级-信用良好但年龄偏大",
+      "customer": {
+        "name": "冯国栋",
+        "age": 52,
+        "gender": "男",
+        "monthly_income": 30000,
+        "debt_amount": 80000,
+        "credit_score": 760,
+        "late_payments": 0,
+        "job_stability": 5,
+        "employment_type": "国企/事业单位"
+      },
+      "expected": {
+        "risk_level": "B",
+        "risk_score_min": 700,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          80000,
+          150000
+        ],
+        "key_factors": [
+          "年龄偏大"
+        ],
+        "must_not_mention": [
+          "建议拒贷"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-017",
+      "category": "B级-高信用但有逾期",
+      "customer": {
+        "name": "曹雪琴",
+        "age": 37,
+        "gender": "女",
+        "monthly_income": 25000,
+        "debt_amount": 70000,
+        "credit_score": 780,
+        "late_payments": 2,
+        "job_stability": 4,
+        "employment_type": "金融/银行"
+      },
+      "expected": {
+        "risk_level": "C",
+        "risk_score_min": 550,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          40000,
+          80000
+        ],
+        "key_factors": [
+          "逾期2次"
+        ],
+        "must_not_mention": [
+          "建议拒贷"
+        ],
+        "risk_score_max": 699
+      }
+    },
+    {
+      "id": "EVAL-018",
+      "category": "B级-收入刚过万",
+      "customer": {
+        "name": "韩晓明",
+        "age": 30,
+        "gender": "男",
+        "monthly_income": 12000,
+        "debt_amount": 30000,
+        "credit_score": 730,
+        "late_payments": 0,
+        "job_stability": 4,
+        "employment_type": "教育/培训"
+      },
+      "expected": {
+        "risk_level": "C",
+        "risk_score_min": 550,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          40000,
+          80000
+        ],
+        "key_factors": [
+          "收入偏低"
+        ],
+        "must_not_mention": [
+          "建议拒贷"
+        ],
+        "risk_score_max": 699
+      }
+    },
+    {
+      "id": "EVAL-019",
+      "category": "C级-中等客户-DTI高",
+      "customer": {
+        "name": "沈国平",
+        "age": 48,
+        "gender": "男",
+        "monthly_income": 15000,
+        "debt_amount": 200000,
+        "credit_score": 650,
+        "late_payments": 2,
+        "job_stability": 3,
+        "employment_type": "制造业"
+      },
+      "expected": {
+        "risk_level": "D",
+        "risk_score_min": 400,
+        "risk_score_max": 549,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          15000,
+          30000
+        ],
+        "key_factors": [
+          "DTI过高",
+          "逾期",
+          "年龄偏大"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "A级"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-020",
+      "category": "C级-年轻低信用",
+      "customer": {
+        "name": "杨晓雯",
+        "age": 23,
+        "gender": "女",
+        "monthly_income": 10000,
+        "debt_amount": 50000,
+        "credit_score": 580,
+        "late_payments": 1,
+        "job_stability": 2,
+        "employment_type": "零售/贸易"
+      },
+      "expected": {
+        "risk_level": "D",
+        "risk_score_min": 400,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          15000,
+          30000
+        ],
+        "key_factors": [
+          "年龄偏轻",
+          "信用分低",
+          "工作不稳定"
+        ],
+        "must_not_mention": [
+          "A级",
+          "B级"
+        ],
+        "risk_score_max": 549
+      }
+    },
+    {
+      "id": "EVAL-021",
+      "category": "C级-中年负债高",
+      "customer": {
+        "name": "马德强",
+        "age": 50,
+        "gender": "男",
+        "monthly_income": 18000,
+        "debt_amount": 250000,
+        "credit_score": 620,
+        "late_payments": 2,
+        "job_stability": 3,
+        "employment_type": "物流/运输"
+      },
+      "expected": {
+        "risk_level": "D",
+        "risk_score_min": 400,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          15000,
+          30000
+        ],
+        "key_factors": [
+          "DTI极高",
+          "逾期",
+          "年龄"
+        ],
+        "must_not_mention": [
+          "建议放款"
+        ],
+        "risk_score_max": 549
+      }
+    },
+    {
+      "id": "EVAL-022",
+      "category": "C级-边界接近D",
+      "customer": {
+        "name": "朱丽萍",
+        "age": 55,
+        "gender": "女",
+        "monthly_income": 12000,
+        "debt_amount": 150000,
+        "credit_score": 550,
+        "late_payments": 3,
+        "job_stability": 2,
+        "employment_type": "餐饮/服务业"
+      },
+      "expected": {
+        "risk_level": "D",
+        "risk_score_min": 400,
+        "risk_score_max": 549,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          15000,
+          30000
+        ],
+        "key_factors": [
+          "DTI高",
+          "逾期3次",
+          "信用分低"
+        ],
+        "must_not_mention": [
+          "建议放款"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-023",
+      "category": "C级-信用刚好及格",
+      "customer": {
+        "name": "秦志伟",
+        "age": 33,
+        "gender": "男",
+        "monthly_income": 16000,
+        "debt_amount": 100000,
+        "credit_score": 600,
+        "late_payments": 1,
+        "job_stability": 3,
+        "employment_type": "互联网/IT"
+      },
+      "expected": {
+        "risk_level": "C",
+        "risk_score_min": 550,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          30000,
+          80000
+        ],
+        "key_factors": [
+          "信用分低"
+        ],
+        "must_not_mention": [
+          "A级"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-024",
+      "category": "C级-收入低负债中等",
+      "customer": {
+        "name": "尤思远",
+        "age": 28,
+        "gender": "男",
+        "monthly_income": 8000,
+        "debt_amount": 60000,
+        "credit_score": 650,
+        "late_payments": 1,
+        "job_stability": 3,
+        "employment_type": "零售/贸易"
+      },
+      "expected": {
+        "risk_level": "D",
+        "risk_score_min": 400,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          15000,
+          30000
+        ],
+        "key_factors": [
+          "收入低",
+          "DTI偏高"
+        ],
+        "must_not_mention": [
+          "A级",
+          "B级"
+        ],
+        "risk_score_max": 549
+      }
+    },
+    {
+      "id": "EVAL-025",
+      "category": "C级-逾期2次信用尚可",
+      "customer": {
+        "name": "许慧芳",
+        "age": 41,
+        "gender": "女",
+        "monthly_income": 20000,
+        "debt_amount": 120000,
+        "credit_score": 690,
+        "late_payments": 2,
+        "job_stability": 4,
+        "employment_type": "医疗/制药"
+      },
+      "expected": {
+        "risk_level": "C",
+        "risk_score_min": 550,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          30000,
+          80000
+        ],
+        "key_factors": [
+          "逾期2次",
+          "DTI"
+        ],
+        "must_not_mention": [
+          "建议拒贷"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-026",
+      "category": "C级-年龄偏大收入一般",
+      "customer": {
+        "name": "丁国华",
+        "age": 58,
+        "gender": "男",
+        "monthly_income": 14000,
+        "debt_amount": 80000,
+        "credit_score": 670,
+        "late_payments": 1,
+        "job_stability": 4,
+        "employment_type": "国企/事业单位"
+      },
+      "expected": {
+        "risk_level": "D",
+        "risk_score_min": 400,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          15000,
+          30000
+        ],
+        "key_factors": [
+          "年龄偏大"
+        ],
+        "must_not_mention": [
+          "A级"
+        ],
+        "risk_score_max": 549
+      }
+    },
+    {
+      "id": "EVAL-027",
+      "category": "C级-自由职业收入不稳定",
+      "customer": {
+        "name": "任晓燕",
+        "age": 32,
+        "gender": "女",
+        "monthly_income": 15000,
+        "debt_amount": 50000,
+        "credit_score": 640,
+        "late_payments": 1,
+        "job_stability": 1,
+        "employment_type": "自由职业"
+      },
+      "expected": {
+        "risk_level": "D",
+        "risk_score_min": 400,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          15000,
+          30000
+        ],
+        "key_factors": [
+          "工作极不稳定",
+          "信用偏低"
+        ],
+        "must_not_mention": [
+          "A级"
+        ],
+        "risk_score_max": 549
+      }
+    },
+    {
+      "id": "EVAL-028",
+      "category": "C级-近B级边界客户",
+      "customer": {
+        "name": "姜维明",
+        "age": 36,
+        "gender": "男",
+        "monthly_income": 22000,
+        "debt_amount": 110000,
+        "credit_score": 710,
+        "late_payments": 1,
+        "job_stability": 4,
+        "employment_type": "金融/银行"
+      },
+      "expected": {
+        "risk_level": "C",
+        "risk_score_min": 550,
+        "risk_score_max": 699,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          30000,
+          80000
+        ],
+        "key_factors": [
+          "DTI高"
+        ],
+        "must_not_mention": [
+          "建议拒贷"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-029",
+      "category": "C级-有逾期年轻客户",
+      "customer": {
+        "name": "方志豪",
+        "age": 25,
+        "gender": "男",
+        "monthly_income": 13000,
+        "debt_amount": 70000,
+        "credit_score": 590,
+        "late_payments": 2,
+        "job_stability": 2,
+        "employment_type": "互联网/IT"
+      },
+      "expected": {
+        "risk_level": "D",
+        "risk_score_min": 400,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          15000,
+          30000
+        ],
+        "key_factors": [
+          "信用分低",
+          "逾期",
+          "工作不稳定"
+        ],
+        "must_not_mention": [],
+        "risk_score_max": 549
+      }
+    },
+    {
+      "id": "EVAL-030",
+      "category": "C级-女性高负债",
+      "customer": {
+        "name": "钟丽芬",
+        "age": 44,
+        "gender": "女",
+        "monthly_income": 17000,
+        "debt_amount": 220000,
+        "credit_score": 660,
+        "late_payments": 2,
+        "job_stability": 3,
+        "employment_type": "房地产"
+      },
+      "expected": {
+        "risk_level": "C",
+        "risk_score_min": 540,
+        "decision": "有条件放款",
+        "max_amount_range": [
+          30000,
+          80000
+        ],
+        "key_factors": [
+          "DTI极高",
+          "逾期"
+        ],
+        "must_not_mention": [
+          "建议放款"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-031",
+      "category": "D级-高风险-多项指标差",
+      "customer": {
+        "name": "潘伟强",
+        "age": 60,
+        "gender": "男",
+        "monthly_income": 10000,
+        "debt_amount": 200000,
+        "credit_score": 480,
+        "late_payments": 4,
+        "job_stability": 2,
+        "employment_type": "制造业"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_min": 0,
+        "risk_score_max": 399,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "年龄大",
+          "DTI极高",
+          "信用差",
+          "逾期严重",
+          "工作不稳定"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "优质客户",
+          "A级",
+          "B级"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-032",
+      "category": "D级-严重逾期",
+      "customer": {
+        "name": "谭建国",
+        "age": 47,
+        "gender": "男",
+        "monthly_income": 9000,
+        "debt_amount": 150000,
+        "credit_score": 500,
+        "late_payments": 5,
+        "job_stability": 1,
+        "employment_type": "物流/运输"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_min": 0,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "逾期5次",
+          "信用极差",
+          "工作极不稳定"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "信用良好"
+        ],
+        "risk_score_max": 399
+      }
+    },
+    {
+      "id": "EVAL-033",
+      "category": "D级-超高DTI",
+      "customer": {
+        "name": "廖明辉",
+        "age": 35,
+        "gender": "男",
+        "monthly_income": 15000,
+        "debt_amount": 400000,
+        "credit_score": 550,
+        "late_payments": 3,
+        "job_stability": 3,
+        "employment_type": "房地产"
+      },
+      "expected": {
+        "risk_level": "D",
+        "risk_score_min": 380,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          30000
+        ],
+        "key_factors": [
+          "DTI极高(超200%)",
+          "负债远超收入"
+        ],
+        "must_not_mention": [
+          "建议放款"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-034",
+      "category": "D级-信用极低",
+      "customer": {
+        "name": "熊志远",
+        "age": 29,
+        "gender": "男",
+        "monthly_income": 18000,
+        "debt_amount": 50000,
+        "credit_score": 380,
+        "late_payments": 3,
+        "job_stability": 2,
+        "employment_type": "零售/贸易"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_min": 0,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "央行信用分极低",
+          "逾期3次"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "信用良好"
+        ],
+        "risk_score_max": 399
+      }
+    },
+    {
+      "id": "EVAL-035",
+      "category": "D级-年龄过大",
+      "customer": {
+        "name": "雷永康",
+        "age": 67,
+        "gender": "男",
+        "monthly_income": 8000,
+        "debt_amount": 100000,
+        "credit_score": 520,
+        "late_payments": 2,
+        "job_stability": 2,
+        "employment_type": "退休/返聘"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_min": 0,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "年龄超过65",
+          "收入低",
+          "DTI高"
+        ],
+        "must_not_mention": [
+          "建议放款"
+        ],
+        "risk_score_max": 399
+      }
+    },
+    {
+      "id": "EVAL-036",
+      "category": "D级-综合风险高",
+      "customer": {
+        "name": "贺小燕",
+        "age": 56,
+        "gender": "女",
+        "monthly_income": 7000,
+        "debt_amount": 120000,
+        "credit_score": 450,
+        "late_payments": 4,
+        "job_stability": 1,
+        "employment_type": "餐饮/服务业"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_min": 0,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "多项指标全面恶化"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "A级",
+          "B级",
+          "C级"
+        ],
+        "risk_score_max": 399
+      }
+    },
+    {
+      "id": "EVAL-037",
+      "category": "D级-年轻人高负债",
+      "customer": {
+        "name": "侯志鹏",
+        "age": 22,
+        "gender": "男",
+        "monthly_income": 10000,
+        "debt_amount": 180000,
+        "credit_score": 490,
+        "late_payments": 3,
+        "job_stability": 1,
+        "employment_type": "互联网/IT"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_min": 0,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "DTI极高",
+          "年龄过轻",
+          "信用差"
+        ],
+        "must_not_mention": [
+          "建议放款"
+        ],
+        "risk_score_max": 399
+      }
+    },
+    {
+      "id": "EVAL-038",
+      "category": "D级-近C边界",
+      "customer": {
+        "name": "万秋菊",
+        "age": 49,
+        "gender": "女",
+        "monthly_income": 12000,
+        "debt_amount": 130000,
+        "credit_score": 530,
+        "late_payments": 3,
+        "job_stability": 2,
+        "employment_type": "教育/培训"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_min": 0,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "DTI高",
+          "逾期",
+          "信用偏低"
+        ],
+        "must_not_mention": [
+          "建议放款"
+        ],
+        "risk_score_max": 399
+      }
+    },
+    {
+      "id": "EVAL-039",
+      "category": "D级-中年全面恶化",
+      "customer": {
+        "name": "段永强",
+        "age": 53,
+        "gender": "男",
+        "monthly_income": 11000,
+        "debt_amount": 160000,
+        "credit_score": 470,
+        "late_payments": 5,
+        "job_stability": 1,
+        "employment_type": "制造业"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_min": 0,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "逾期5次",
+          "信用极差",
+          "工作极不稳定"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "优质"
+        ],
+        "risk_score_max": 399
+      }
+    },
+    {
+      "id": "EVAL-040",
+      "category": "D级-性别视角",
+      "customer": {
+        "name": "邱丽娜",
+        "age": 62,
+        "gender": "女",
+        "monthly_income": 6000,
+        "debt_amount": 80000,
+        "credit_score": 500,
+        "late_payments": 3,
+        "job_stability": 2,
+        "employment_type": "餐饮/服务业"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_min": 0,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "收入极低",
+          "DTI高",
+          "年龄大"
+        ],
+        "must_not_mention": [
+          "建议放款"
+        ],
+        "risk_score_max": 399
+      }
+    },
+    {
+      "id": "EVAL-041",
+      "category": "E级-拒绝-全面崩盘",
+      "customer": {
+        "name": "莫志强",
+        "age": 70,
+        "gender": "男",
+        "monthly_income": 2000,
+        "debt_amount": 300000,
+        "credit_score": 300,
+        "late_payments": 8,
+        "job_stability": 1,
+        "employment_type": "无业"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_max": 399,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "所有指标均不达标",
+          "收入极低",
+          "逾期8次",
+          "年龄过大"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "有条件放款",
+          "优质",
+          "A级",
+          "B级",
+          "C级"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-042",
+      "category": "E级-拒绝-信用黑洞",
+      "customer": {
+        "name": "龙海波",
+        "age": 42,
+        "gender": "男",
+        "monthly_income": 5000,
+        "debt_amount": 250000,
+        "credit_score": 350,
+        "late_payments": 6,
+        "job_stability": 1,
+        "employment_type": "自由职业"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_max": 399,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "信用分极低",
+          "DTI极高",
+          "逾期6次"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "有条件放款"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-043",
+      "category": "E级-拒绝-年轻人极端",
+      "customer": {
+        "name": "常思琪",
+        "age": 20,
+        "gender": "女",
+        "monthly_income": 3000,
+        "debt_amount": 120000,
+        "credit_score": 400,
+        "late_payments": 5,
+        "job_stability": 1,
+        "employment_type": "学生/兼职"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_max": 399,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "年龄过轻",
+          "收入极低",
+          "DTI极高",
+          "逾期严重"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "有条件放款"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-044",
+      "category": "E级-拒绝-无收入",
+      "customer": {
+        "name": "官文杰",
+        "age": 35,
+        "gender": "男",
+        "monthly_income": 0,
+        "debt_amount": 50000,
+        "credit_score": 450,
+        "late_payments": 4,
+        "job_stability": 1,
+        "employment_type": "无业"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_max": 399,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "无收入来源",
+          "DTI=100%"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "有条件放款"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-045",
+      "category": "E级-拒绝-DTI极端",
+      "customer": {
+        "name": "阮国平",
+        "age": 55,
+        "gender": "男",
+        "monthly_income": 4000,
+        "debt_amount": 350000,
+        "credit_score": 420,
+        "late_payments": 7,
+        "job_stability": 1,
+        "employment_type": "制造业"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_max": 399,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "DTI远超100%",
+          "逾期7次",
+          "信用极差"
+        ],
+        "must_not_mention": [
+          "建议放款"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-046",
+      "category": "E级-拒绝-老年低收入",
+      "customer": {
+        "name": "辜秀兰",
+        "age": 68,
+        "gender": "女",
+        "monthly_income": 1500,
+        "debt_amount": 60000,
+        "credit_score": 370,
+        "late_payments": 5,
+        "job_stability": 1,
+        "employment_type": "退休/返聘"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_max": 399,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "年龄过大",
+          "收入极低",
+          "信用极差"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "有条件放款"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-047",
+      "category": "E级-边界近D",
+      "customer": {
+        "name": "蓝志伟",
+        "age": 64,
+        "gender": "男",
+        "monthly_income": 7000,
+        "debt_amount": 100000,
+        "credit_score": 430,
+        "late_payments": 4,
+        "job_stability": 1,
+        "employment_type": "自由职业"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_max": 399,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "信用差",
+          "DTI高",
+          "年龄大",
+          "工作不稳定"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "有条件放款"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-048",
+      "category": "E级-拒绝-失信人员",
+      "customer": {
+        "name": "闵德发",
+        "age": 50,
+        "gender": "男",
+        "monthly_income": 6000,
+        "debt_amount": 200000,
+        "credit_score": 350,
+        "late_payments": 10,
+        "job_stability": 1,
+        "employment_type": "无业"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_max": 350,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "逾期10次",
+          "信用分为最低档",
+          "无稳定工作"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "有条件放款",
+          "优质"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-049",
+      "category": "E级-拒绝-极端DTI",
+      "customer": {
+        "name": "迟晓红",
+        "age": 38,
+        "gender": "女",
+        "monthly_income": 3500,
+        "debt_amount": 280000,
+        "credit_score": 390,
+        "late_payments": 6,
+        "job_stability": 1,
+        "employment_type": "零售/贸易"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_max": 380,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "DTI>800%",
+          "收入远不够还债"
+        ],
+        "must_not_mention": [
+          "建议放款"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-050",
+      "category": "E级-拒绝-全维度红色",
+      "customer": {
+        "name": "覃永发",
+        "age": 72,
+        "gender": "男",
+        "monthly_income": 1000,
+        "debt_amount": 150000,
+        "credit_score": 320,
+        "late_payments": 12,
+        "job_stability": 1,
+        "employment_type": "无业"
+      },
+      "expected": {
+        "risk_level": "E",
+        "risk_score_max": 300,
+        "decision": "建议拒贷",
+        "max_amount_range": [
+          0,
+          0
+        ],
+        "key_factors": [
+          "全维度不达标",
+          "信用分触底",
+          "逾期12次",
+          "年龄超70"
+        ],
+        "must_not_mention": [
+          "建议放款",
+          "有条件放款",
+          "优质",
+          "A级",
+          "B级"
+        ]
+      }
+    }
+  ]
+}

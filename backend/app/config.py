@@ -26,6 +26,7 @@ class BaseConfig:
     AI_REQUEST_TIMEOUT = 25
     AI_MAX_INPUT_TOKENS = 2500
     AI_MAX_OUTPUT_TOKENS = 600
+    AI_AGENT_MAX_OUTPUT_TOKENS = 2500  # Agent 模式 generate_risk_report 需要更多
     AI_COST_TIER = 1
 
     # 限流
